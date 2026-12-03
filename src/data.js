@@ -1,193 +1,268 @@
-:root {
-  --navy: #0b2545;
-  --teal: #13837a;
-  --teal-soft: #e6f4f2;
-  --bg: #f4f7fa;
-  --line: #dce3eb;
-  --text: #1e2d47;
-  --muted: #5b6a80;
-  --red: #c0392b;
-  --amber: #b07e00;
-  --green: #2e8b57;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: 'DM Sans', 'Noto Sans Bengali', Arial, sans-serif; }
-.app.bn { font-family: 'Noto Sans Bengali', 'DM Sans', sans-serif; }
-button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--text); padding: 10px 16px; border-radius: 10px; }
-button:hover { border-color: var(--teal); }
-button.primary { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 600; }
-button.primary:hover { background: #0f6e66; }
-button:disabled { opacity: .7; cursor: wait; }
+// Sample data only. This prototype does not process real documents.
 
-header { background: var(--navy); color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.mark { flex: none; align-self: center; }
-.logo { font-size: 24px; font-weight: 700; font-family: 'DM Sans', sans-serif; }
-.logo-bn { font-family: 'Noto Sans Bengali', sans-serif; color: #7fd1c7; font-size: 18px; }
-.tag { color: #c9d4e2; font-size: 14px; margin-left: 8px; }
-.right { display: flex; align-items: center; gap: 14px; }
-.proto { font-size: 12px; color: #9fb3c8; }
-.lang { display: flex; border: 1px solid #3a5272; border-radius: 10px; overflow: hidden; }
-.lang button { border: 0; border-radius: 0; background: transparent; color: #c9d4e2; padding: 6px 12px; }
-.lang button.on { background: #13837a; color: #fff; }
+// From the team's exporter interview (Dec 2026): one discrepancy cost about
+// US$120 in bank fees plus about ৳8,000 in local charges, and 18 days of delay.
+export const savings = { taka: '22,000', days: 18 }
 
-.stepper { list-style: none; display: flex; gap: 8px; padding: 16px 28px 0; margin: 0; flex-wrap: wrap; }
-.stepper li { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); background: #fff; border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; }
-.stepper li.on { border-color: var(--teal); color: var(--navy); font-weight: 600; }
-.stepper li.done { color: var(--teal); }
-.stepper .num { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--bg); font-size: 12px; }
-.stepper li.on .num { background: var(--teal); color: #fff; }
-.stepper li.done .num { background: var(--teal-soft); color: var(--teal); }
-
-main { padding: 16px 28px 24px; max-width: 1180px; margin: 0 auto; }
-.card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px; }
-h2 { margin: 0 0 4px; font-size: 22px; color: var(--navy); }
-h3 { font-size: 15px; margin: 0 0 10px; color: var(--navy); }
-.sub { margin: 0 0 18px; color: var(--muted); }
-.mini { font-size: 12px; color: var(--muted); margin-top: 2px; }
-.mini.ok { color: var(--green); }
-.actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; }
-.actions > :only-child { margin-left: auto; }
-
-.drop { border: 2px dashed var(--line); border-radius: 14px; padding: 46px; text-align: center; color: var(--muted); }
-.drop-icon { font-size: 34px; color: var(--teal); }
-.ok-banner { background: var(--teal-soft); color: #0e6a62; padding: 10px 14px; border-radius: 10px; font-weight: 600; margin-bottom: 18px; }
-.grid2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 26px; }
-table.kv { width: 100%; border-collapse: collapse; font-size: 14px; }
-table.kv td { padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
-table.kv td:first-child { color: var(--muted); width: 46%; }
-.code { display: inline-block; font-size: 11px; font-weight: 700; color: var(--teal); background: var(--teal-soft); border-radius: 6px; padding: 1px 6px; margin-right: 6px; }
-.checklist { margin: 0; padding-left: 20px; line-height: 1.9; font-size: 14px; }
-
-.doclist { display: grid; gap: 10px; }
-.docitem { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
-.docitem.up { border-color: #b9e0da; background: #fafdfc; }
-.dname { font-weight: 600; }
-.status { font-size: 13px; color: var(--muted); }
-.status.yes { color: var(--green); font-weight: 600; }
-
-.rephead { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
-.counts { display: flex; gap: 10px; flex-wrap: wrap; }
-.cnt { border: 1px solid; border-left-width: 4px; border-radius: 10px; padding: 6px 12px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-.cnt b { font-size: 20px; }
-.report { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; margin-top: 8px; }
-.findings { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
-.findings li { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer; }
-.findings li:hover { border-color: #9fcfc9; }
-.findings li.sel { border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal-soft); }
-.dot { width: 11px; height: 11px; border-radius: 50%; flex: none; margin-top: 6px; display: inline-block; }
-.ftitle { font-weight: 700; font-size: 14.5px; }
-.fdetail { font-size: 13.5px; color: var(--text); margin-top: 2px; line-height: 1.45; }
-.detail { background: var(--bg); border-radius: 14px; padding: 16px 18px; }
-.detail p { margin: 4px 0 10px; font-size: 14px; line-height: 1.5; }
-.dtitle { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-.lbl { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); margin-top: 10px; }
-.app.bn .lbl { text-transform: none; letter-spacing: 0; }
-.docprev { background: #fff; border: 1px solid var(--line); border-radius: 10px; margin-top: 6px; overflow: hidden; }
-.docprev-head { display: flex; justify-content: space-between; padding: 8px 12px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 600; }
-.docprev-head .file { color: #9fb3c8; font-weight: 400; }
-.docprev table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.docprev td { padding: 6px 12px; border-bottom: 1px solid #eef2f6; }
-.docprev td:first-child { color: var(--muted); width: 45%; }
-.docprev tr.hl td { background: #fff3cd; font-weight: 700; }
-.docprev tr.hl td:last-child { color: var(--red); }
-
-.ready { text-align: center; padding: 6px 0 14px; }
-.big-ok { width: 64px; height: 64px; border-radius: 50%; background: var(--green); color: #fff; font-size: 34px; display: grid; place-items: center; margin: 0 auto 12px; }
-.resolved { list-style: none; padding: 0; margin: 0 auto; max-width: 760px; display: grid; gap: 8px; font-size: 14.5px; }
-.resolved li { display: flex; gap: 10px; align-items: baseline; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
-.resolved .dot { margin-top: 0; }
-.note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 16px; }
-
-footer { text-align: center; color: var(--muted); font-size: 12px; padding: 8px 20px 24px; }
-
-@media (max-width: 820px) {
-  .grid2, .report { grid-template-columns: 1fr; }
-  .tag { display: none; }
-  header, main, .stepper { padding-left: 14px; padding-right: 14px; }
+export const lc = {
+  number: '0123/26',
+  issuingBank: 'Example Bank AG, Hamburg (SWIFT: EXMPDEHH)',
+  applicant: 'Nordic Leather GmbH, Hamburg',
+  beneficiary: 'Karnaphuli Leather Ltd, Chattogram',
+  fields: [
+    { code: '31C', en: 'Date of issue', bn: 'ইস্যুর তারিখ', value: '10 Feb 2026' },
+    { code: '32B', en: 'LC amount', bn: 'এলসি-র অঙ্ক', value: 'USD 100,000.00' },
+    { code: '39A', en: 'Amount tolerance', bn: 'অঙ্কের সহনসীমা', value: '5/5 (±5%)' },
+    { code: '44C', en: 'Latest shipment date', bn: 'সর্বশেষ শিপমেন্টের তারিখ', value: '15 Mar 2026' },
+    { code: '31D', en: 'Expiry date and place', bn: 'মেয়াদ শেষের তারিখ ও স্থান', value: '05 Apr 2026, Bangladesh' },
+    { code: '44E', en: 'Port of loading', bn: 'লোডিং বন্দর', value: 'Chattogram, Bangladesh' },
+    { code: '44F', en: 'Port of discharge', bn: 'খালাসের বন্দর', value: 'Hamburg, Germany' },
+    { code: '45A', en: 'Goods', bn: 'পণ্যের বর্ণনা', value: "Ladies' leather handbags, 1,916 pcs" },
+    { code: '43T', en: 'Transhipment', bn: 'ট্রান্সশিপমেন্ট', value: 'Not allowed' },
+    { code: '48', en: 'Period for presentation', bn: 'কাগজ জমার সময়', value: '21 days after shipment' },
+    { code: '47A', en: 'Additional conditions', bn: 'অতিরিক্ত শর্ত', value: "Payment subject to applicant's acceptance of goods at destination" },
+  ],
+  required: [
+    { id: 'invoice', en: 'Commercial invoice, signed, 3 copies', bn: 'কমার্শিয়াল ইনভয়েস, স্বাক্ষরিত, ৩ কপি' },
+    { id: 'boe', en: 'Bill of exchange (draft) for invoice value', bn: 'ইনভয়েস মূল্যের বিল অব এক্সচেঞ্জ (ড্রাফট)' },
+    { id: 'pl', en: 'Packing list, 3 copies', bn: 'প্যাকিং লিস্ট, ৩ কপি' },
+    { id: 'bl', en: 'Full set clean on-board Bill of Lading', bn: 'ফুল সেট ক্লিন অন-বোর্ড বিল অব লেডিং' },
+    { id: 'coo', en: 'Certificate of origin, signed by chamber of commerce', bn: 'চেম্বার অব কমার্সের স্বাক্ষরিত সার্টিফিকেট অব অরিজিন' },
+  ],
 }
 
-.drop-note { margin-top: 14px; font-size: 12px; }
-@media (max-width: 520px) {
-  .counts { width: 100%; }
-  .cnt { flex: 1 1 0; padding: 6px 8px; font-size: 12px; gap: 6px; }
-  .cnt b { font-size: 18px; }
-  .drop { padding: 30px 18px; }
+// LC vetting (preview): risks flagged the day the LC arrives, before production.
+// Sample results only; in the full product the engine reads the real LC.
+export const vetting = {
+  profile: { en: 'Your profile: usual production time 35 days', bn: 'আপনার প্রোফাইল: সাধারণত উৎপাদনে ৩৫ দিন লাগে' },
+  items: [
+    {
+      severity: 'red', field: '44C',
+      title: { en: 'Shipment window too short', bn: 'শিপমেন্টের সময় খুব কম' },
+      detail: {
+        en: 'Issued 10 Feb, latest shipment 15 Mar: 33 days, but your production takes about 35 days.',
+        bn: 'ইস্যু ১০ ফেব্রুয়ারি, সর্বশেষ শিপমেন্ট ১৫ মার্চ: ৩৩ দিন, অথচ আপনার উৎপাদনে লাগে প্রায় ৩৫ দিন।',
+      },
+      ask: { en: 'Extend the latest shipment date to 31 Mar and the expiry to 20 Apr.', bn: 'সর্বশেষ শিপমেন্টের তারিখ ৩১ মার্চ আর মেয়াদ ২০ এপ্রিল পর্যন্ত বাড়ানো।' },
+      link: { en: 'This is the late-shipment discrepancy that appears in the report later.', bn: 'রিপোর্টে পরে যে দেরিতে শিপমেন্টের ডিসক্রেপেন্সি আসে, এটা সেটাই।' },
+    },
+    {
+      severity: 'amber', field: '43T',
+      title: { en: 'Transhipment not allowed', bn: 'ট্রান্সশিপমেন্ট নিষেধ' },
+      detail: {
+        en: 'Chattogram–Europe cargo usually changes ship at a hub port. Check with your forwarder that a direct route exists.',
+        bn: 'চট্টগ্রাম থেকে ইউরোপের মাল সাধারণত কোনো হাব বন্দরে জাহাজ বদলায়। সরাসরি রুট আছে কিনা ফরোয়ার্ডারের কাছে নিশ্চিত হোন।',
+      },
+      ask: { en: 'Allow transhipment.', bn: 'ট্রান্সশিপমেন্টের অনুমতি।' },
+    },
+    {
+      severity: 'amber', field: '47A',
+      title: { en: 'Condition outside your control', bn: 'আপনার নিয়ন্ত্রণের বাইরের শর্ত' },
+      detail: {
+        en: "\"Payment subject to applicant's acceptance of goods\" names no document. Banks should disregard it (UCP 600 Art. 14(h)), but it invites a dispute.",
+        bn: "\"বায়ার পণ্য গ্রহণ করলে তবেই পেমেন্ট\" — এর জন্য কোনো কাগজ চাওয়া হয়নি। ব্যাংকের এটা উপেক্ষা করার কথা (UCP 600 Art. 14(h)), তবে এতে বিরোধের সুযোগ থাকে।",
+      },
+      ask: { en: 'Delete this condition.', bn: 'শর্তটা বাদ দেওয়া।' },
+    },
+    {
+      severity: 'green', field: '48',
+      title: { en: 'Presentation period is standard', bn: 'কাগজ জমার সময় স্বাভাবিক' },
+      detail: { en: '21 days after shipment, in line with UCP 600 Art. 14(c).', bn: 'শিপমেন্টের পর ২১ দিন, UCP 600 Art. 14(c)-এর সাথে মিল আছে।' },
+    },
+  ],
+  to: { en: 'The buyer (Nordic Leather GmbH)', bn: 'বায়ার (Nordic Leather GmbH)' },
+  msg: {
+    en: 'Dear Nordic Leather team, before we start production under LC 0123/26, could you please ask Example Bank AG to amend it: (1) extend the latest shipment date (44C) to 31 Mar 2026 and the expiry (31D) to 20 Apr 2026; (2) allow transhipment (43T); (3) delete the condition in 47A that payment is subject to your acceptance of the goods. Thank you.',
+    bn: 'প্রিয় Nordic Leather টিম, এলসি 0123/26-এর অধীনে উৎপাদন শুরুর আগে অনুগ্রহ করে Example Bank AG-কে এলসি সংশোধন করতে বলবেন: (১) সর্বশেষ শিপমেন্টের তারিখ (44C) ৩১ মার্চ ২০২৬ আর মেয়াদ (31D) ২০ এপ্রিল ২০২৬ পর্যন্ত বাড়ানো; (২) ট্রান্সশিপমেন্টের অনুমতি (43T); (৩) 47A-র যে শর্তে বলা আছে আপনারা পণ্য গ্রহণ করলে তবেই পেমেন্ট, সেটা বাদ দেওয়া। ধন্যবাদ।',
+  },
 }
 
-/* Fake-LC check */
-.swift { margin-top: 18px; border: 1px solid; border-radius: 12px; padding: 12px 14px; font-size: 13.5px; }
-.swift.good { border-color: #b9e0cc; background: #f3faf6; }
-.swift.bad { border-color: #f0b8b1; background: #fdf3f2; }
-.swift-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; color: var(--navy); }
-.swift-badge { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 13px; }
-.swift.good .swift-badge { background: var(--green); }
-.swift.bad .swift-badge { background: var(--red); }
-.swift-row { display: flex; gap: 8px; margin: 4px 0 8px; flex-wrap: wrap; }
-.swift-row input { flex: 1; min-width: 120px; font: inherit; font-family: ui-monospace, Menlo, monospace; letter-spacing: .08em; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; text-transform: uppercase; }
-.swift-row button { padding: 7px 12px; font-size: 13px; }
-.swift-msg { font-weight: 600; margin-bottom: 4px; }
-.swift.good .swift-msg { color: var(--green); }
-.swift.bad .swift-msg { color: var(--red); }
+export const documents = [
+  {
+    id: 'invoice', issuer: 'Karnaphuli Leather Ltd · Chattogram, Bangladesh', en: 'Commercial invoice', bn: 'কমার্শিয়াল ইনভয়েস', file: 'INV-2026-0311.pdf',
+    rows: [
+      ['Invoice no.', 'INV-2026-0311'],
+      ['LC no.', '0123/26'],
+      ['Goods', "Ladies' leather handbags"],
+      ['Quantity', '1,916 pcs'],
+      ['Amount', 'USD 95,800.00'],
+      ['Signed', 'Yes'],
+    ],
+  },
+  {
+    id: 'boe', issuer: 'Karnaphuli Leather Ltd · Chattogram, Bangladesh', en: 'Bill of exchange', bn: 'বিল অব এক্সচেঞ্জ', file: 'BOE-0311.pdf',
+    rows: [
+      ['Drawn under', 'LC 0123/26'],
+      ['Drawee', 'Example Bank AG, Hamburg'],
+      ['Tenor', 'At sight'],
+      ['Amount', 'USD 98,500.00'],
+      ['Signed', 'Yes'],
+    ],
+  },
+  {
+    id: 'pl', issuer: 'Karnaphuli Leather Ltd · Chattogram, Bangladesh', en: 'Packing list', bn: 'প্যাকিং লিস্ট', file: 'PL-0311.pdf',
+    rows: [
+      ['LC no.', '0123/26'],
+      ['Goods', 'Ladies Leather Handbags'],
+      ['Cartons', '479'],
+      ['Quantity', '1,916 pcs'],
+      ['Gross weight', '2,350 kg'],
+    ],
+  },
+  {
+    id: 'bl', issuer: 'Bay Ocean Lines (carrier) · sample', en: 'Bill of Lading', bn: 'বিল অব লেডিং', file: 'BL-CTG-HAM-7781.pdf',
+    rows: [
+      ['B/L no.', 'CTGHAM7781'],
+      ['Port of loading', 'Chattogram, Bangladesh'],
+      ['Port of discharge', 'Hamburg, Germany'],
+      ['Shipped on board', '18 Mar 2026'],
+      ['Gross weight', '2,450 kg'],
+      ['Clean', 'Yes'],
+    ],
+  },
+  {
+    id: 'coo', issuer: 'Chattogram Chamber of Commerce · sample', en: 'Certificate of origin', bn: 'সার্টিফিকেট অব অরিজিন', file: 'COO-0311.pdf',
+    rows: [
+      ['Issued by', 'Chattogram Chamber of Commerce'],
+      ['Country of origin', 'Bangladesh'],
+      ['Goods', "Ladies' leather handbags"],
+      ['Signature and seal', 'Missing'],
+    ],
+  },
+]
 
-/* Savings card */
-.savecard { display: flex; gap: 14px; align-items: flex-start; background: linear-gradient(90deg, #e6f4f2, #f3faf9); border: 1px solid #b9e0da; border-radius: 12px; padding: 12px 16px; margin: 4px 0 14px; font-size: 14px; line-height: 1.45; }
-.save-ico { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 18px; }
-.savecard b { color: #0e6a62; }
-.ready-save { display: inline-block; margin-top: 4px; background: var(--teal-soft); color: #0e6a62; font-weight: 600; padding: 8px 14px; border-radius: 999px; font-size: 14px; }
-
-/* Paper document view */
-.paper { position: relative; background: #fff; border: 1px solid #d5dbe3; border-radius: 4px; margin-top: 6px; padding: 16px 18px 14px; box-shadow: 0 6px 18px rgba(11,37,69,.10); font-family: Georgia, 'Times New Roman', 'Noto Sans Bengali', serif; color: #222; }
-.paper-top { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; color: #6b7280; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
-.paper-issuer { font-weight: 700; color: #374151; }
-.paper-title { text-align: center; font-weight: 700; letter-spacing: .12em; font-size: 14px; margin: 10px 0 8px; }
-.paper-fields { display: grid; gap: 4px; }
-.pf, .paper-sign { position: relative; display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; padding: 5px 8px; border: 2px solid transparent; border-radius: 4px; }
-.pf .pl, .paper-sign .pl { color: #6b7280; }
-.pf .pv { font-weight: 600; text-align: right; }
-.pf.hl, .paper-sign.hl { animation: pulse 1.2s ease-out 1; }
-.pin { position: absolute; right: -6px; top: -11px; color: #fff; font-family: 'DM Sans', 'Noto Sans Bengali', sans-serif; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
-.paper-lines { display: grid; gap: 5px; margin: 10px 8px; }
-.paper-lines span { height: 5px; background: #eef1f4; border-radius: 3px; }
-.paper-lines span:nth-child(2) { width: 85%; }
-.paper-lines span:nth-child(3) { width: 60%; }
-.paper-sign { align-items: center; margin-top: 4px; }
-.scribble { font-family: 'Brush Script MT', 'Segoe Script', cursive; font-size: 20px; color: #1d3a8a; transform: rotate(-4deg); }
-.empty-sign { width: 110px; height: 30px; border: 1.5px dashed #c4cad3; border-radius: 4px; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(192,57,43,.45); } 100% { box-shadow: 0 0 0 10px rgba(192,57,43,0); } }
-.evtools { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
-button.link { border: 0; background: none; padding: 0; color: var(--teal); font-size: 12.5px; text-decoration: underline; }
-
-/* Correction message */
-.msgbox { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 12px; }
-.msgbox .lbl { margin-top: 0; }
-.msgtext { font-size: 13.5px; line-height: 1.5; background: #f8fafc; border-left: 3px solid var(--teal); padding: 8px 10px; margin: 6px 0 8px; border-radius: 4px; }
-.msgactions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
-.msgactions button, .msgactions .wa { padding: 7px 12px; font-size: 13px; }
-.wa { display: inline-block; background: #25d366; color: #fff; border-radius: 10px; text-decoration: none; font-weight: 600; }
-.wa:hover { background: #1ebe5a; }
-.actions-r { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
-
-/* Print */
-.print-only { display: none; }
-@media print {
-  body { background: #fff; }
-  header .right, .stepper, .actions, .evtools, .msgbox, .swift-row button { display: none !important; }
-  .report, .rephead .counts { display: none !important; }
-  .card { border: 0; padding: 0; }
-  .print-only { display: block; }
-  .ptable { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
-  .ptable th, .ptable td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; vertical-align: top; }
-  .ptable .dot { margin-top: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .savecard, .save-ico, .ready-save, .big-ok, header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-}
-
-/* LC vetting (preview) */
-.vet { margin-top: 20px; border: 1px solid #f0d9a8; background: #fffaf0; border-radius: 14px; padding: 14px 18px; }
-.vet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; color: var(--navy); }
-.vet-count { background: var(--red); color: #fff; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-.vet-profile { margin: 8px 0 4px; }
-.vet-list { list-style: none; margin: 6px 0 8px; padding: 0; display: grid; gap: 8px; }
-.vet-list li { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
-.vet-ask { font-size: 13px; margin-top: 4px; color: #0e6a62; }
-.vet-link { font-size: 12.5px; margin-top: 3px; color: var(--red); font-style: italic; }
+// severity: red = discrepancy, amber = needs human review, green = passed
+export const findings = [
+  {
+    id: 'amount', to: { en: "Your export documentation team", bn: "আপনার রপ্তানি ডকুমেন্টেশন টিম" },
+    msg: {
+      en: "LC 0123/26: please reissue the bill of exchange for USD 95,800.00 to match commercial invoice INV-2026-0311. It currently shows USD 98,500.00, and the LC asks for a draft for the invoice value (field 46A).",
+      bn: "এলসি 0123/26: কমার্শিয়াল ইনভয়েস INV-2026-0311-এর সাথে মিলিয়ে বিল অব এক্সচেঞ্জ USD 95,800.00-তে নতুন করে তৈরি করুন। এখন এতে লেখা USD 98,500.00, অথচ এলসি ইনভয়েস মূল্যের ড্রাফট চেয়েছে (ফিল্ড 46A)।",
+    },
+    severity: 'red', doc: 'boe', row: 'Amount',
+    title: { en: 'Amount mismatch', bn: 'অঙ্কের অমিল' },
+    detail: {
+      en: 'Bill of exchange USD 98,500.00 vs commercial invoice USD 95,800.00',
+      bn: 'বিল অব এক্সচেঞ্জে USD 98,500.00, কিন্তু কমার্শিয়াল ইনভয়েসে USD 95,800.00',
+    },
+    rule: {
+      en: 'Data in one document must not conflict with another (UCP 600 Art. 14(d)). The LC asks for a draft for the invoice value (field 46A).',
+      bn: 'এক কাগজের তথ্য আরেক কাগজের সাথে সাংঘর্ষিক হতে পারবে না (UCP 600 Art. 14(d))। এলসি ইনভয়েস মূল্যের ড্রাফট চেয়েছে (ফিল্ড 46A)।',
+    },
+    fix: {
+      en: 'Reissue the bill of exchange for USD 95,800.00.',
+      bn: 'বিল অব এক্সচেঞ্জ USD 95,800.00-তে নতুন করে তৈরি করুন।',
+    },
+    resolved: { en: 'Bill of exchange reissued for USD 95,800.00', bn: 'বিল অব এক্সচেঞ্জ USD 95,800.00-তে সংশোধিত' },
+  },
+  {
+    id: 'late', to: { en: "The buyer (Nordic Leather GmbH)", bn: "বায়ার (Nordic Leather GmbH)" },
+    msg: {
+      en: "Dear Nordic Leather team, regarding LC 0123/26: the goods were shipped on board on 18 Mar 2026, after the latest shipment date of 15 Mar 2026 (field 44C). Could you please ask Example Bank AG to amend the LC and extend the latest shipment date to 20 Mar 2026? Thank you.",
+      bn: "প্রিয় Nordic Leather টিম, এলসি 0123/26 প্রসঙ্গে: পণ্য জাহাজে উঠেছে ১৮ মার্চ ২০২৬, যা সর্বশেষ শিপমেন্টের তারিখ ১৫ মার্চ ২০২৬-এর পরে (ফিল্ড 44C)। অনুগ্রহ করে Example Bank AG-কে এলসি সংশোধন করে সর্বশেষ শিপমেন্টের তারিখ ২০ মার্চ ২০২৬ পর্যন্ত বাড়াতে বলবেন? ধন্যবাদ।",
+    },
+    severity: 'red', doc: 'bl', row: 'Shipped on board',
+    title: { en: 'Late shipment', bn: 'দেরিতে শিপমেন্ট' },
+    detail: {
+      en: 'B/L on-board date 18 Mar 2026 is after the latest shipment date 15 Mar 2026 (field 44C)',
+      bn: 'বিল অব লেডিংয়ের অন-বোর্ড তারিখ ১৮ মার্চ ২০২৬, যা সর্বশেষ শিপমেন্টের তারিখ ১৫ মার্চ ২০২৬-এর পরে (ফিল্ড 44C)',
+    },
+    rule: {
+      en: 'The on-board notation date on the B/L is the date of shipment (UCP 600 Art. 20(a)(ii)). It must not be later than the latest shipment date in field 44C.',
+      bn: 'বিল অব লেডিংয়ের অন-বোর্ড তারিখই শিপমেন্টের তারিখ (UCP 600 Art. 20(a)(ii))। এটা ফিল্ড 44C-র সর্বশেষ শিপমেন্টের তারিখের পরে হতে পারবে না।',
+    },
+    fix: {
+      en: 'This cannot be fixed by editing documents. Ask the buyer for an LC amendment before presenting, or for a waiver of the discrepancy (UCP 600 Art. 16(b)).',
+      bn: 'কাগজ সংশোধন করে এটা ঠিক হবে না। জমা দেওয়ার আগে বায়ারের কাছে এলসি সংশোধন চান, অথবা ডিসক্রেপেন্সি মওকুফ চান (UCP 600 Art. 16(b))।',
+    },
+    resolved: { en: 'LC amended: latest shipment date extended to 20 Mar 2026', bn: 'এলসি সংশোধিত: সর্বশেষ শিপমেন্টের তারিখ ২০ মার্চ ২০২৬ পর্যন্ত বাড়ানো হয়েছে' },
+  },
+  {
+    id: 'weight', to: { en: "Your freight forwarder", bn: "আপনার ফ্রেইট ফরোয়ার্ডার" },
+    msg: {
+      en: "Hello, for B/L CTGHAM7781 under LC 0123/26: the B/L shows a gross weight of 2,450 kg, but our packing list shows 2,350 kg. Please confirm the actual gross weight today so we can correct the documents before presenting them to the bank. Thank you.",
+      bn: "শুভেচ্ছা, এলসি 0123/26-এর B/L CTGHAM7781-এ গ্রস ওজন ২,৪৫০ কেজি, কিন্তু আমাদের প্যাকিং লিস্টে ২,৩৫০ কেজি। ব্যাংকে জমা দেওয়ার আগে কাগজ ঠিক করতে আজই আসল গ্রস ওজন নিশ্চিত করবেন? ধন্যবাদ।",
+    },
+    severity: 'red', doc: 'pl', row: 'Gross weight',
+    title: { en: 'Weight conflict', bn: 'ওজনের অমিল' },
+    detail: {
+      en: 'Packing list 2,350 kg vs Bill of Lading 2,450 kg',
+      bn: 'প্যাকিং লিস্টে ২,৩৫০ কেজি, কিন্তু বিল অব লেডিংয়ে ২,৪৫০ কেজি',
+    },
+    rule: {
+      en: 'Data in one document must not conflict with another (UCP 600 Art. 14(d)).',
+      bn: 'এক কাগজের তথ্য আরেক কাগজের সাথে সাংঘর্ষিক হতে পারবে না (UCP 600 Art. 14(d))।',
+    },
+    fix: {
+      en: 'Confirm the actual gross weight with your freight forwarder, then correct the packing list or the B/L.',
+      bn: 'ফ্রেইট ফরোয়ার্ডারের কাছ থেকে আসল গ্রস ওজন নিশ্চিত করে প্যাকিং লিস্ট বা বিল অব লেডিং ঠিক করুন।',
+    },
+    resolved: { en: 'Packing list corrected to 2,450 kg', bn: 'প্যাকিং লিস্ট ২,৪৫০ কেজিতে সংশোধিত' },
+  },
+  {
+    id: 'sign', to: { en: "Chattogram Chamber of Commerce", bn: "চট্টগ্রাম চেম্বার অব কমার্স" },
+    msg: {
+      en: "Dear Sir/Madam, the certificate of origin COO-0311 for our shipment under LC 0123/26 does not yet carry the chamber's signature and seal, which the LC requires. Could you please sign and seal it? Thank you.",
+      bn: "জনাব, এলসি 0123/26-এর অধীনে আমাদের শিপমেন্টের সার্টিফিকেট অব অরিজিন COO-0311-এ এখনো চেম্বারের স্বাক্ষর ও সিল নেই, যা এলসি-তে চাওয়া হয়েছে। অনুগ্রহ করে স্বাক্ষর ও সিল দেবেন? ধন্যবাদ।",
+    },
+    severity: 'red', doc: 'coo', row: 'Signature and seal',
+    title: { en: 'Missing signature', bn: 'স্বাক্ষর নেই' },
+    detail: {
+      en: 'Certificate of origin is not signed as the LC requires (field 46A)',
+      bn: 'এলসি-র শর্ত অনুযায়ী সার্টিফিকেট অব অরিজিনে স্বাক্ষর নেই (ফিল্ড 46A)',
+    },
+    rule: {
+      en: 'A complying presentation must meet the terms of the LC (UCP 600 Art. 2 and 14(a)). Field 46A asks for a certificate of origin signed by the chamber of commerce.',
+      bn: 'সঠিক প্রেজেন্টেশনে এলসি-র শর্ত মানতে হবে (UCP 600 Art. 2 ও 14(a))। ফিল্ড 46A চেম্বার অব কমার্সের স্বাক্ষরিত সার্টিফিকেট অব অরিজিন চেয়েছে।',
+    },
+    fix: {
+      en: 'Have the certificate signed and sealed by the chamber of commerce.',
+      bn: 'চেম্বার অব কমার্স থেকে সার্টিফিকেটে স্বাক্ষর ও সিল নিন।',
+    },
+    resolved: { en: 'Signed and sealed certificate uploaded', bn: 'স্বাক্ষর ও সিলসহ সার্টিফিকেট আপলোড হয়েছে' },
+  },
+  {
+    id: 'desc', to: { en: "Your trade-documents reviewer", bn: "আপনার ডকুমেন্ট যাচাইকারী" },
+    msg: {
+      en: "Please review LC 0123/26: the packing list says \"Ladies Leather Handbags\" and the LC says \"Ladies' leather handbags\". Nirbhul rates this as likely acceptable under UCP 600 Art. 14(e). Please confirm before we present.",
+      bn: "এলসি 0123/26 যাচাই করুন: প্যাকিং লিস্টে \"Ladies Leather Handbags\", আর এলসি-তে \"Ladies' leather handbags\"। নির্ভুলের মতে UCP 600 Art. 14(e) অনুযায়ী এটা সম্ভবত গ্রহণযোগ্য। জমা দেওয়ার আগে নিশ্চিত করুন।",
+    },
+    severity: 'amber', doc: 'pl', row: 'Goods',
+    title: { en: 'Please review', bn: 'যাচাই করুন' },
+    detail: {
+      en: `Packing list says "Ladies Leather Handbags"; the LC says "Ladies' leather handbags"`,
+      bn: `প্যাকিং লিস্টে "Ladies Leather Handbags", কিন্তু এলসি-তে "Ladies' leather handbags"`,
+    },
+    rule: {
+      en: 'Documents other than the invoice may describe goods in general terms that do not conflict with the LC (UCP 600 Art. 14(e)). Likely acceptable.',
+      bn: 'ইনভয়েস ছাড়া অন্য কাগজে পণ্যের বর্ণনা সাধারণ ভাষায় হতে পারে, যদি এলসি-র সাথে সাংঘর্ষিক না হয় (UCP 600 Art. 14(e))। সম্ভবত গ্রহণযোগ্য।',
+    },
+    fix: {
+      en: 'AI confidence is medium, so a person should confirm.',
+      bn: 'AI-এর নিশ্চয়তা মাঝারি, তাই একজন মানুষকে নিশ্চিত করতে হবে।',
+    },
+    resolved: { en: 'Reviewed: accepted as a non-conflicting description', bn: 'যাচাই হয়েছে: সাংঘর্ষিক নয় বলে গৃহীত' },
+  },
+  {
+    id: 'tol', severity: 'green', doc: 'invoice', row: 'Amount',
+    title: { en: 'Amount within LC', bn: 'অঙ্ক এলসি-র মধ্যে' },
+    detail: {
+      en: 'Invoice USD 95,800.00 is within USD 100,000.00 ±5% (fields 32B, 39A)',
+      bn: 'ইনভয়েসের USD 95,800.00, এলসি-র USD 100,000.00 ±৫%-এর মধ্যে (ফিল্ড 32B, 39A)',
+    },
+    rule: { en: 'Passed.', bn: 'পাস।' },
+    fix: { en: 'No action needed.', bn: 'কিছু করতে হবে না।' },
+    resolved: { en: 'Passed', bn: 'পাস' },
+  },
+  {
+    id: 'present', severity: 'green', doc: 'bl', row: 'Shipped on board',
+    title: { en: 'Presented in time', bn: 'সময়মতো জমা' },
+    detail: {
+      en: 'Presentation is within 21 days of shipment and before the LC expiry (UCP 600 Art. 14(c))',
+      bn: 'শিপমেন্টের ২১ দিনের মধ্যে এবং এলসি-র মেয়াদ শেষের আগে জমা (UCP 600 Art. 14(c))',
+    },
+    rule: { en: 'Passed.', bn: 'পাস।' },
+    fix: { en: 'No action needed.', bn: 'কিছু করতে হবে না।' },
+    resolved: { en: 'Passed', bn: 'পাস' },
+  },
+]
