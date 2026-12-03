@@ -10,6 +10,7 @@ export const lc = {
   applicant: 'Nordic Leather GmbH, Hamburg',
   beneficiary: 'Karnaphuli Leather Ltd, Chattogram',
   fields: [
+    { code: '31C', en: 'Date of issue', bn: 'ইস্যুর তারিখ', value: '10 Feb 2026' },
     { code: '32B', en: 'LC amount', bn: 'এলসি-র অঙ্ক', value: 'USD 100,000.00' },
     { code: '39A', en: 'Amount tolerance', bn: 'অঙ্কের সহনসীমা', value: '5/5 (±5%)' },
     { code: '44C', en: 'Latest shipment date', bn: 'সর্বশেষ শিপমেন্টের তারিখ', value: '15 Mar 2026' },
@@ -17,6 +18,9 @@ export const lc = {
     { code: '44E', en: 'Port of loading', bn: 'লোডিং বন্দর', value: 'Chattogram, Bangladesh' },
     { code: '44F', en: 'Port of discharge', bn: 'খালাসের বন্দর', value: 'Hamburg, Germany' },
     { code: '45A', en: 'Goods', bn: 'পণ্যের বর্ণনা', value: "Ladies' leather handbags, 1,916 pcs" },
+    { code: '43T', en: 'Transhipment', bn: 'ট্রান্সশিপমেন্ট', value: 'Not allowed' },
+    { code: '48', en: 'Period for presentation', bn: 'কাগজ জমার সময়', value: '21 days after shipment' },
+    { code: '47A', en: 'Additional conditions', bn: 'অতিরিক্ত শর্ত', value: "Payment subject to applicant's acceptance of goods at destination" },
   ],
   required: [
     { id: 'invoice', en: 'Commercial invoice, signed, 3 copies', bn: 'কমার্শিয়াল ইনভয়েস, স্বাক্ষরিত, ৩ কপি' },
@@ -25,6 +29,52 @@ export const lc = {
     { id: 'bl', en: 'Full set clean on-board Bill of Lading', bn: 'ফুল সেট ক্লিন অন-বোর্ড বিল অব লেডিং' },
     { id: 'coo', en: 'Certificate of origin, signed by chamber of commerce', bn: 'চেম্বার অব কমার্সের স্বাক্ষরিত সার্টিফিকেট অব অরিজিন' },
   ],
+}
+
+// LC vetting (preview): risks flagged the day the LC arrives, before production.
+// Sample results only; in the full product the engine reads the real LC.
+export const vetting = {
+  profile: { en: 'Your profile: usual production time 35 days', bn: 'আপনার প্রোফাইল: সাধারণত উৎপাদনে ৩৫ দিন লাগে' },
+  items: [
+    {
+      severity: 'red', field: '44C',
+      title: { en: 'Shipment window too short', bn: 'শিপমেন্টের সময় খুব কম' },
+      detail: {
+        en: 'Issued 10 Feb, latest shipment 15 Mar: 33 days, but your production takes about 35 days.',
+        bn: 'ইস্যু ১০ ফেব্রুয়ারি, সর্বশেষ শিপমেন্ট ১৫ মার্চ: ৩৩ দিন, অথচ আপনার উৎপাদনে লাগে প্রায় ৩৫ দিন।',
+      },
+      ask: { en: 'Extend the latest shipment date to 31 Mar and the expiry to 20 Apr.', bn: 'সর্বশেষ শিপমেন্টের তারিখ ৩১ মার্চ আর মেয়াদ ২০ এপ্রিল পর্যন্ত বাড়ানো।' },
+      link: { en: 'This is the late-shipment discrepancy that appears in the report later.', bn: 'রিপোর্টে পরে যে দেরিতে শিপমেন্টের ডিসক্রেপেন্সি আসে, এটা সেটাই।' },
+    },
+    {
+      severity: 'amber', field: '43T',
+      title: { en: 'Transhipment not allowed', bn: 'ট্রান্সশিপমেন্ট নিষেধ' },
+      detail: {
+        en: 'Chattogram–Europe cargo usually changes ship at a hub port. Check with your forwarder that a direct route exists.',
+        bn: 'চট্টগ্রাম থেকে ইউরোপের মাল সাধারণত কোনো হাব বন্দরে জাহাজ বদলায়। সরাসরি রুট আছে কিনা ফরোয়ার্ডারের কাছে নিশ্চিত হোন।',
+      },
+      ask: { en: 'Allow transhipment.', bn: 'ট্রান্সশিপমেন্টের অনুমতি।' },
+    },
+    {
+      severity: 'amber', field: '47A',
+      title: { en: 'Condition outside your control', bn: 'আপনার নিয়ন্ত্রণের বাইরের শর্ত' },
+      detail: {
+        en: "\"Payment subject to applicant's acceptance of goods\" names no document. Banks should disregard it (UCP 600 Art. 14(h)), but it invites a dispute.",
+        bn: "\"বায়ার পণ্য গ্রহণ করলে তবেই পেমেন্ট\" — এর জন্য কোনো কাগজ চাওয়া হয়নি। ব্যাংকের এটা উপেক্ষা করার কথা (UCP 600 Art. 14(h)), তবে এতে বিরোধের সুযোগ থাকে।",
+      },
+      ask: { en: 'Delete this condition.', bn: 'শর্তটা বাদ দেওয়া।' },
+    },
+    {
+      severity: 'green', field: '48',
+      title: { en: 'Presentation period is standard', bn: 'কাগজ জমার সময় স্বাভাবিক' },
+      detail: { en: '21 days after shipment, in line with UCP 600 Art. 14(c).', bn: 'শিপমেন্টের পর ২১ দিন, UCP 600 Art. 14(c)-এর সাথে মিল আছে।' },
+    },
+  ],
+  to: { en: 'The buyer (Nordic Leather GmbH)', bn: 'বায়ার (Nordic Leather GmbH)' },
+  msg: {
+    en: 'Dear Nordic Leather team, before we start production under LC 0123/26, could you please ask Example Bank AG to amend it: (1) extend the latest shipment date (44C) to 31 Mar 2026 and the expiry (31D) to 20 Apr 2026; (2) allow transhipment (43T); (3) delete the condition in 47A that payment is subject to your acceptance of the goods. Thank you.',
+    bn: 'প্রিয় Nordic Leather টিম, এলসি 0123/26-এর অধীনে উৎপাদন শুরুর আগে অনুগ্রহ করে Example Bank AG-কে এলসি সংশোধন করতে বলবেন: (১) সর্বশেষ শিপমেন্টের তারিখ (44C) ৩১ মার্চ ২০২৬ আর মেয়াদ (31D) ২০ এপ্রিল ২০২৬ পর্যন্ত বাড়ানো; (২) ট্রান্সশিপমেন্টের অনুমতি (43T); (৩) 47A-র যে শর্তে বলা আছে আপনারা পণ্য গ্রহণ করলে তবেই পেমেন্ট, সেটা বাদ দেওয়া। ধন্যবাদ।',
+  },
 }
 
 export const documents = [
