@@ -118,12 +118,12 @@ export const findings = [
       bn: 'বিল অব লেডিংয়ের অন-বোর্ড তারিখ ১৮ মার্চ ২০২৬, যা সর্বশেষ শিপমেন্টের তারিখ ১৫ মার্চ ২০২৬-এর পরে (ফিল্ড 44C)',
     },
     rule: {
-      en: 'Goods must be shipped on or before the latest shipment date in field 44C.',
-      bn: 'ফিল্ড 44C-তে দেওয়া সর্বশেষ তারিখের মধ্যে বা আগে পণ্য জাহাজে তুলতে হবে।',
+      en: 'The on-board notation date on the B/L is the date of shipment (UCP 600 Art. 20(a)(ii)). It must not be later than the latest shipment date in field 44C.',
+      bn: 'বিল অব লেডিংয়ের অন-বোর্ড তারিখই শিপমেন্টের তারিখ (UCP 600 Art. 20(a)(ii))। এটা ফিল্ড 44C-র সর্বশেষ শিপমেন্টের তারিখের পরে হতে পারবে না।',
     },
     fix: {
-      en: 'This cannot be fixed by editing documents. Ask the buyer for an LC amendment or a discrepancy waiver before presenting.',
-      bn: 'কাগজ সংশোধন করে এটা ঠিক হবে না। জমা দেওয়ার আগে বায়ারের কাছে এলসি সংশোধন বা ডিসক্রেপেন্সি মওকুফ চেয়ে নিন।',
+      en: 'This cannot be fixed by editing documents. Ask the buyer for an LC amendment before presenting, or for a waiver of the discrepancy (UCP 600 Art. 16(b)).',
+      bn: 'কাগজ সংশোধন করে এটা ঠিক হবে না। জমা দেওয়ার আগে বায়ারের কাছে এলসি সংশোধন চান, অথবা ডিসক্রেপেন্সি মওকুফ চান (UCP 600 Art. 16(b))।',
     },
     resolved: { en: 'LC amended: latest shipment date extended to 20 Mar 2026', bn: 'এলসি সংশোধিত: সর্বশেষ শিপমেন্টের তারিখ ২০ মার্চ ২০২৬ পর্যন্ত বাড়ানো হয়েছে' },
   },
@@ -162,8 +162,8 @@ export const findings = [
       bn: 'এলসি-র শর্ত অনুযায়ী সার্টিফিকেট অব অরিজিনে স্বাক্ষর নেই (ফিল্ড 46A)',
     },
     rule: {
-      en: 'Every document listed in field 46A must be issued exactly as the LC describes it.',
-      bn: 'ফিল্ড 46A-তে চাওয়া প্রতিটি কাগজ এলসি-তে যেভাবে বলা আছে, ঠিক সেভাবেই হতে হবে।',
+      en: 'A complying presentation must meet the terms of the LC (UCP 600 Art. 2 and 14(a)). Field 46A asks for a certificate of origin signed by the chamber of commerce.',
+      bn: 'সঠিক প্রেজেন্টেশনে এলসি-র শর্ত মানতে হবে (UCP 600 Art. 2 ও 14(a))। ফিল্ড 46A চেম্বার অব কমার্সের স্বাক্ষরিত সার্টিফিকেট অব অরিজিন চেয়েছে।',
     },
     fix: {
       en: 'Have the certificate signed and sealed by the chamber of commerce.',
