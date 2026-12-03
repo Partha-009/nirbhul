@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { lc, documents, findings, savings } from './data.js'
+import { lc, documents, findings, savings, vetting } from './data.js'
 
 const T = {
   en: {
@@ -13,6 +13,13 @@ const T = {
     dropNote: 'Round 1 prototype: real uploads are switched off. Use the sample LC.',
     lcRead: 'LC read successfully',
     issuing: 'Issuing bank',
+    vetTitle: 'LC risk check (preview)',
+    vetSub: 'Run the day the LC arrives — before production — so risky terms can be amended in time.',
+    vetCount: (n) => `${n} terms to fix before you start`,
+    vetAsk: 'Amendment to ask for',
+    vetDraft: 'Draft amendment request to the buyer',
+    vetHide: 'Hide draft',
+    vetNote: 'Sample result for this LC — in the full product the engine reads your real LC.',
     swiftTitle: 'Fake-LC check (preview)',
     swiftLabel: 'Issuing bank SWIFT code',
     swiftOk: 'Valid SWIFT format · country code matches the issuing bank',
@@ -75,6 +82,13 @@ const T = {
     dropNote: 'রাউন্ড ১-এর প্রোটোটাইপ: আসল ফাইল আপলোড বন্ধ। নমুনা এলসি ব্যবহার করুন।',
     lcRead: 'এলসি পড়া হয়েছে',
     issuing: 'ইস্যুকারী ব্যাংক',
+    vetTitle: 'এলসি ঝুঁকি যাচাই (প্রিভিউ)',
+    vetSub: 'এলসি হাতে পাওয়ার দিনেই, উৎপাদনের আগে — যাতে ঝুঁকিপূর্ণ শর্ত সময়মতো সংশোধন করানো যায়।',
+    vetCount: (n) => `শুরুর আগে ${'০১২৩৪৫৬৭৮৯'[n] || n}টা শর্ত ঠিক করানো দরকার`,
+    vetAsk: 'যে সংশোধন চাইবেন',
+    vetDraft: 'বায়ারকে সংশোধনের অনুরোধের খসড়া',
+    vetHide: 'খসড়া লুকান',
+    vetNote: 'এই এলসি-র নমুনা ফল — পূর্ণ প্রোডাক্টে engine আপনার আসল এলসি পড়বে।',
     swiftTitle: 'ভুয়া এলসি যাচাই (প্রিভিউ)',
     swiftLabel: 'ইস্যুকারী ব্যাংকের SWIFT কোড',
     swiftOk: 'SWIFT ফরম্যাট সঠিক · দেশের কোড ইস্যুকারী ব্যাংকের সাথে মেলে',
@@ -291,6 +305,40 @@ function PrintReport({ t, L }) {
   )
 }
 
+function LcVetting({ t, lang }) {
+  const [open, setOpen] = useState(false)
+  const L = (o) => o[lang]
+  const risky = vetting.items.filter((v) => v.severity !== 'green').length
+  return (
+    <div className="vet">
+      <div className="vet-head">
+        <div>
+          <b>🛡 {t.vetTitle}</b>
+          <div className="mini">{t.vetSub}</div>
+        </div>
+        <span className="vet-count">{t.vetCount(risky)}</span>
+      </div>
+      <div className="mini vet-profile">{L(vetting.profile)}</div>
+      <ul className="vet-list">
+        {vetting.items.map((v) => (
+          <li key={v.field}>
+            <span className="dot" style={{ background: SEV[v.severity] }} />
+            <div>
+              <div className="ftitle"><span className="code">{v.field}</span>{L(v.title)}</div>
+              <div className="fdetail">{L(v.detail)}</div>
+              {v.ask && <div className="vet-ask"><b>{t.vetAsk}:</b> {L(v.ask)}</div>}
+              {v.link && <div className="vet-link">↳ {L(v.link)}</div>}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <button className="link" onClick={() => setOpen(!open)}>{open ? t.vetHide : t.vetDraft}</button>
+      {open && <MessageBox key={'vet' + lang} f={vetting} t={t} lang={lang} />}
+      <div className="mini">{t.vetNote}</div>
+    </div>
+  )
+}
+
 function DocPreview({ doc, highlight, lang }) {
   return (
     <div className="docprev">
@@ -411,6 +459,7 @@ export default function App() {
                     <SwiftCheck t={t} />
                   </div>
                 </div>
+                <LcVetting t={t} lang={lang} />
                 <div className="actions">
                   <button className="primary" onClick={() => setStep(1)}>{t.next} →</button>
                 </div>
