@@ -353,6 +353,12 @@ export default function App() {
     <div className={`app ${lang}`}>
       <header>
         <div className="brand">
+          <svg className="mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+            <defs><linearGradient id="nbg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#13837A" /><stop offset="1" stopColor="#2FB5A6" /></linearGradient></defs>
+            <rect width="64" height="64" rx="16" fill="#fff" />
+            <path d="M16 48V16L38 44" fill="none" stroke="#0B2545" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M38 44L48 16" fill="none" stroke="url(#nbg)" strokeWidth="7" strokeLinecap="round" />
+          </svg>
           <span className="logo">Nirbhul</span>
           <span className="logo-bn">নির্ভুল</span>
           <span className="tag">{t.tagline}</span>
