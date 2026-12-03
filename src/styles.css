@@ -20,7 +20,8 @@ button.primary:hover { background: #0f6e66; }
 button:disabled { opacity: .7; cursor: wait; }
 
 header { background: var(--navy); color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-.brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mark { flex: none; align-self: center; }
 .logo { font-size: 24px; font-weight: 700; font-family: 'DM Sans', sans-serif; }
 .logo-bn { font-family: 'Noto Sans Bengali', sans-serif; color: #7fd1c7; font-size: 18px; }
 .tag { color: #c9d4e2; font-size: 14px; margin-left: 8px; }
