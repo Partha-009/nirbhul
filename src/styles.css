@@ -181,3 +181,13 @@ button.link { border: 0; background: none; padding: 0; color: var(--teal); font-
   .ptable .dot { margin-top: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .savecard, .save-ico, .ready-save, .big-ok, header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* LC vetting (preview) */
+.vet { margin-top: 20px; border: 1px solid #f0d9a8; background: #fffaf0; border-radius: 14px; padding: 14px 18px; }
+.vet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; color: var(--navy); }
+.vet-count { background: var(--red); color: #fff; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.vet-profile { margin: 8px 0 4px; }
+.vet-list { list-style: none; margin: 6px 0 8px; padding: 0; display: grid; gap: 8px; }
+.vet-list li { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.vet-ask { font-size: 13px; margin-top: 4px; color: #0e6a62; }
+.vet-link { font-size: 12.5px; margin-top: 3px; color: var(--red); font-style: italic; }
