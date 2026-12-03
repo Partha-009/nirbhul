@@ -1,5 +1,9 @@
 // Sample data only. This prototype does not process real documents.
 
+// From the team's exporter interview (Dec 2026): one discrepancy cost about
+// US$120 in bank fees plus about ৳8,000 in local charges, and 18 days of delay.
+export const savings = { taka: '22,000', days: 18 }
+
 export const lc = {
   number: '0123/26',
   issuingBank: 'Example Bank AG, Hamburg (SWIFT: EXMPDEHH)',
@@ -25,7 +29,7 @@ export const lc = {
 
 export const documents = [
   {
-    id: 'invoice', en: 'Commercial invoice', bn: 'কমার্শিয়াল ইনভয়েস', file: 'INV-2026-0311.pdf',
+    id: 'invoice', issuer: 'Karnaphuli Textiles Ltd · Chattogram, Bangladesh', en: 'Commercial invoice', bn: 'কমার্শিয়াল ইনভয়েস', file: 'INV-2026-0311.pdf',
     rows: [
       ['Invoice no.', 'INV-2026-0311'],
       ['LC no.', '0123/26'],
@@ -36,7 +40,7 @@ export const documents = [
     ],
   },
   {
-    id: 'boe', en: 'Bill of exchange', bn: 'বিল অব এক্সচেঞ্জ', file: 'BOE-0311.pdf',
+    id: 'boe', issuer: 'Karnaphuli Textiles Ltd · Chattogram, Bangladesh', en: 'Bill of exchange', bn: 'বিল অব এক্সচেঞ্জ', file: 'BOE-0311.pdf',
     rows: [
       ['Drawn under', 'LC 0123/26'],
       ['Drawee', 'Example Bank AG, Hamburg'],
@@ -46,7 +50,7 @@ export const documents = [
     ],
   },
   {
-    id: 'pl', en: 'Packing list', bn: 'প্যাকিং লিস্ট', file: 'PL-0311.pdf',
+    id: 'pl', issuer: 'Karnaphuli Textiles Ltd · Chattogram, Bangladesh', en: 'Packing list', bn: 'প্যাকিং লিস্ট', file: 'PL-0311.pdf',
     rows: [
       ['LC no.', '0123/26'],
       ['Goods', 'Mens Cotton Shirts'],
@@ -56,7 +60,7 @@ export const documents = [
     ],
   },
   {
-    id: 'bl', en: 'Bill of Lading', bn: 'বিল অব লেডিং', file: 'BL-CTG-HAM-7781.pdf',
+    id: 'bl', issuer: 'Bay Ocean Lines (carrier) · sample', en: 'Bill of Lading', bn: 'বিল অব লেডিং', file: 'BL-CTG-HAM-7781.pdf',
     rows: [
       ['B/L no.', 'CTGHAM7781'],
       ['Port of loading', 'Chattogram, Bangladesh'],
@@ -67,7 +71,7 @@ export const documents = [
     ],
   },
   {
-    id: 'coo', en: 'Certificate of origin', bn: 'সার্টিফিকেট অব অরিজিন', file: 'COO-0311.pdf',
+    id: 'coo', issuer: 'Chattogram Chamber of Commerce · sample', en: 'Certificate of origin', bn: 'সার্টিফিকেট অব অরিজিন', file: 'COO-0311.pdf',
     rows: [
       ['Issued by', 'Chattogram Chamber of Commerce'],
       ['Country of origin', 'Bangladesh'],
@@ -80,7 +84,12 @@ export const documents = [
 // severity: red = discrepancy, amber = needs human review, green = passed
 export const findings = [
   {
-    id: 'amount', severity: 'red', doc: 'boe', row: 'Amount',
+    id: 'amount', to: { en: "Your export documentation team", bn: "আপনার রপ্তানি ডকুমেন্টেশন টিম" },
+    msg: {
+      en: "LC 0123/26: please reissue the bill of exchange for USD 95,800.00 to match commercial invoice INV-2026-0311. It currently shows USD 98,500.00, and the LC asks for a draft for the invoice value (field 46A).",
+      bn: "এলসি 0123/26: কমার্শিয়াল ইনভয়েস INV-2026-0311-এর সাথে মিলিয়ে বিল অব এক্সচেঞ্জ USD 95,800.00-তে নতুন করে তৈরি করুন। এখন এতে লেখা USD 98,500.00, অথচ এলসি ইনভয়েস মূল্যের ড্রাফট চেয়েছে (ফিল্ড 46A)।",
+    },
+    severity: 'red', doc: 'boe', row: 'Amount',
     title: { en: 'Amount mismatch', bn: 'অঙ্কের অমিল' },
     detail: {
       en: 'Bill of exchange USD 98,500.00 vs commercial invoice USD 95,800.00',
@@ -97,7 +106,12 @@ export const findings = [
     resolved: { en: 'Bill of exchange reissued for USD 95,800.00', bn: 'বিল অব এক্সচেঞ্জ USD 95,800.00-তে সংশোধিত' },
   },
   {
-    id: 'late', severity: 'red', doc: 'bl', row: 'Shipped on board',
+    id: 'late', to: { en: "The buyer (Nordic Apparel GmbH)", bn: "বায়ার (Nordic Apparel GmbH)" },
+    msg: {
+      en: "Dear Nordic Apparel team, regarding LC 0123/26: the goods were shipped on board on 18 Mar 2026, after the latest shipment date of 15 Mar 2026 (field 44C). Could you please ask Example Bank AG to amend the LC and extend the latest shipment date to 20 Mar 2026? Thank you.",
+      bn: "প্রিয় Nordic Apparel টিম, এলসি 0123/26 প্রসঙ্গে: পণ্য জাহাজে উঠেছে ১৮ মার্চ ২০২৬, যা সর্বশেষ শিপমেন্টের তারিখ ১৫ মার্চ ২০২৬-এর পরে (ফিল্ড 44C)। অনুগ্রহ করে Example Bank AG-কে এলসি সংশোধন করে সর্বশেষ শিপমেন্টের তারিখ ২০ মার্চ ২০২৬ পর্যন্ত বাড়াতে বলবেন? ধন্যবাদ।",
+    },
+    severity: 'red', doc: 'bl', row: 'Shipped on board',
     title: { en: 'Late shipment', bn: 'দেরিতে শিপমেন্ট' },
     detail: {
       en: 'B/L on-board date 18 Mar 2026 is after the latest shipment date 15 Mar 2026 (field 44C)',
@@ -114,7 +128,12 @@ export const findings = [
     resolved: { en: 'LC amended: latest shipment date extended to 20 Mar 2026', bn: 'এলসি সংশোধিত: সর্বশেষ শিপমেন্টের তারিখ ২০ মার্চ ২০২৬ পর্যন্ত বাড়ানো হয়েছে' },
   },
   {
-    id: 'weight', severity: 'red', doc: 'pl', row: 'Gross weight',
+    id: 'weight', to: { en: "Your freight forwarder", bn: "আপনার ফ্রেইট ফরোয়ার্ডার" },
+    msg: {
+      en: "Hello, for B/L CTGHAM7781 under LC 0123/26: the B/L shows a gross weight of 12,600 kg, but our packing list shows 12,500 kg. Please confirm the actual gross weight today so we can correct the documents before presenting them to the bank. Thank you.",
+      bn: "শুভেচ্ছা, এলসি 0123/26-এর B/L CTGHAM7781-এ গ্রস ওজন ১২,৬০০ কেজি, কিন্তু আমাদের প্যাকিং লিস্টে ১২,৫০০ কেজি। ব্যাংকে জমা দেওয়ার আগে কাগজ ঠিক করতে আজই আসল গ্রস ওজন নিশ্চিত করবেন? ধন্যবাদ।",
+    },
+    severity: 'red', doc: 'pl', row: 'Gross weight',
     title: { en: 'Weight conflict', bn: 'ওজনের অমিল' },
     detail: {
       en: 'Packing list 12,500 kg vs Bill of Lading 12,600 kg',
@@ -131,7 +150,12 @@ export const findings = [
     resolved: { en: 'Packing list corrected to 12,600 kg', bn: 'প্যাকিং লিস্ট ১২,৬০০ কেজিতে সংশোধিত' },
   },
   {
-    id: 'sign', severity: 'red', doc: 'coo', row: 'Signature and seal',
+    id: 'sign', to: { en: "Chattogram Chamber of Commerce", bn: "চট্টগ্রাম চেম্বার অব কমার্স" },
+    msg: {
+      en: "Dear Sir/Madam, the certificate of origin COO-0311 for our shipment under LC 0123/26 does not yet carry the chamber's signature and seal, which the LC requires. Could you please sign and seal it? Thank you.",
+      bn: "জনাব, এলসি 0123/26-এর অধীনে আমাদের শিপমেন্টের সার্টিফিকেট অব অরিজিন COO-0311-এ এখনো চেম্বারের স্বাক্ষর ও সিল নেই, যা এলসি-তে চাওয়া হয়েছে। অনুগ্রহ করে স্বাক্ষর ও সিল দেবেন? ধন্যবাদ।",
+    },
+    severity: 'red', doc: 'coo', row: 'Signature and seal',
     title: { en: 'Missing signature', bn: 'স্বাক্ষর নেই' },
     detail: {
       en: 'Certificate of origin is not signed as the LC requires (field 46A)',
@@ -148,7 +172,12 @@ export const findings = [
     resolved: { en: 'Signed and sealed certificate uploaded', bn: 'স্বাক্ষর ও সিলসহ সার্টিফিকেট আপলোড হয়েছে' },
   },
   {
-    id: 'desc', severity: 'amber', doc: 'pl', row: 'Goods',
+    id: 'desc', to: { en: "Your trade-documents reviewer", bn: "আপনার ডকুমেন্ট যাচাইকারী" },
+    msg: {
+      en: "Please review LC 0123/26: the packing list says \"Mens Cotton Shirts\" and the LC says \"Men's cotton shirts\". Nirbhul rates this as likely acceptable under UCP 600 Art. 14(e). Please confirm before we present.",
+      bn: "এলসি 0123/26 যাচাই করুন: প্যাকিং লিস্টে \"Mens Cotton Shirts\", আর এলসি-তে \"Men's cotton shirts\"। নির্ভুলের মতে UCP 600 Art. 14(e) অনুযায়ী এটা সম্ভবত গ্রহণযোগ্য। জমা দেওয়ার আগে নিশ্চিত করুন।",
+    },
+    severity: 'amber', doc: 'pl', row: 'Goods',
     title: { en: 'Please review', bn: 'যাচাই করুন' },
     detail: {
       en: `Packing list says "Mens Cotton Shirts"; the LC says "Men's cotton shirts"`,
