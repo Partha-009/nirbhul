@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { lc, documents, findings } from './data.js'
+import React, { useRef, useState } from 'react'
+import { lc, documents, findings, savings } from './data.js'
 
 const T = {
   en: {
@@ -10,9 +10,32 @@ const T = {
     s1sub: 'PDF or SWIFT MT700 text. Nirbhul turns it into a checklist.',
     drop: 'Drop the LC here, or',
     loadLc: 'Load sample LC',
+    dropNote: 'Round 1 prototype: real uploads are switched off. Use the sample LC.',
     lcRead: 'LC read successfully',
     issuing: 'Issuing bank',
-    swiftOk: 'SWIFT code format valid',
+    swiftTitle: 'Fake-LC check (preview)',
+    swiftLabel: 'Issuing bank SWIFT code',
+    swiftOk: 'Valid SWIFT format · country code matches the issuing bank',
+    swiftBadFmt: 'Not a valid SWIFT format (8 or 11 characters: bank, country, location, branch). Confirm with your bank before shipping.',
+    swiftBadCountry: 'Country code does not match the issuing bank. Confirm with your bank before shipping.',
+    swiftTry: 'Try a suspicious code',
+    swiftReset: 'Reset',
+    swiftNote: 'Live check against the SWIFT registry is on our roadmap.',
+    saveTitle: 'Caught before submission',
+    saveBody: (t, d) => `A discrepancy like these cost one exporter we interviewed about ৳${t} in fees and charges and ${d} days of payment delay.`,
+    saveSrc: 'Based on one real case from our exporter interview',
+    readySave: (t, d) => `Estimated saving: about ৳${t} and ${d} days of delay (based on one real case)`,
+    paperHint: 'The box shows where Nirbhul found it on the page',
+    showFields: 'Show extracted fields',
+    showPaper: 'Show document',
+    msgTitle: 'Draft correction message',
+    msgTo: 'To',
+    msgNote: 'Sample text — in the full product the AI drafts this from the finding.',
+    copy: 'Copy',
+    copied: 'Copied ✓',
+    whatsapp: 'Share on WhatsApp',
+    print: 'Print / save as PDF',
+    printTitle: 'Nirbhul discrepancy report',
     applicant: 'Applicant (buyer)',
     beneficiary: 'Beneficiary (exporter)',
     keyTerms: 'Key terms',
@@ -49,9 +72,32 @@ const T = {
     s1sub: 'PDF বা SWIFT MT700 টেক্সট। নির্ভুল এটাকে একটা চেকলিস্টে রূপ দেয়।',
     drop: 'এলসি এখানে দিন, অথবা',
     loadLc: 'নমুনা এলসি লোড করুন',
+    dropNote: 'রাউন্ড ১-এর প্রোটোটাইপ: আসল ফাইল আপলোড বন্ধ। নমুনা এলসি ব্যবহার করুন।',
     lcRead: 'এলসি পড়া হয়েছে',
     issuing: 'ইস্যুকারী ব্যাংক',
-    swiftOk: 'SWIFT কোডের ফরম্যাট সঠিক',
+    swiftTitle: 'ভুয়া এলসি যাচাই (প্রিভিউ)',
+    swiftLabel: 'ইস্যুকারী ব্যাংকের SWIFT কোড',
+    swiftOk: 'SWIFT ফরম্যাট সঠিক · দেশের কোড ইস্যুকারী ব্যাংকের সাথে মেলে',
+    swiftBadFmt: 'সঠিক SWIFT ফরম্যাট নয় (৮ বা ১১ অক্ষর: ব্যাংক, দেশ, স্থান, শাখা)। শিপমেন্টের আগে আপনার ব্যাংকের সাথে নিশ্চিত হোন।',
+    swiftBadCountry: 'দেশের কোড ইস্যুকারী ব্যাংকের সাথে মেলে না। শিপমেন্টের আগে আপনার ব্যাংকের সাথে নিশ্চিত হোন।',
+    swiftTry: 'সন্দেহজনক কোড দিয়ে দেখুন',
+    swiftReset: 'আগের মতো',
+    swiftNote: 'SWIFT রেজিস্ট্রির সাথে সরাসরি যাচাই আমাদের রোডম্যাপে আছে।',
+    saveTitle: 'জমা দেওয়ার আগেই ধরা পড়েছে',
+    saveBody: () => 'আমাদের সাক্ষাৎকার নেওয়া এক রপ্তানিকারকের এমন একটি ডিসক্রেপেন্সিতে ফি ও চার্জ মিলিয়ে প্রায় ৳২২,০০০ আর ১৮ দিনের পেমেন্ট দেরি হয়েছিল।',
+    saveSrc: 'রপ্তানিকারকের সাক্ষাৎকারের একটি বাস্তব ঘটনা থেকে',
+    readySave: () => 'আনুমানিক সাশ্রয়: প্রায় ৳২২,০০০ আর ১৮ দিনের দেরি (একটি বাস্তব ঘটনার ভিত্তিতে)',
+    paperHint: 'বক্সটা দেখাচ্ছে কাগজের কোথায় নির্ভুল ভুলটা পেয়েছে',
+    showFields: 'বের করা তথ্য দেখুন',
+    showPaper: 'কাগজ দেখুন',
+    msgTitle: 'সংশোধনের মেসেজের খসড়া',
+    msgTo: 'প্রাপক',
+    msgNote: 'নমুনা লেখা — পূর্ণ প্রোডাক্টে AI ফাইন্ডিং থেকে এটা লিখবে।',
+    copy: 'কপি',
+    copied: 'কপি হয়েছে ✓',
+    whatsapp: 'WhatsApp-এ পাঠান',
+    print: 'প্রিন্ট / PDF হিসেবে সেভ',
+    printTitle: 'নির্ভুল ডিসক্রেপেন্সি রিপোর্ট',
     applicant: 'আবেদনকারী (বায়ার)',
     beneficiary: 'বেনিফিশিয়ারি (রপ্তানিকারক)',
     keyTerms: 'মূল শর্তাবলি',
@@ -83,6 +129,8 @@ const T = {
 }
 
 const SEV = { red: 'var(--red)', amber: 'var(--amber)', green: 'var(--green)' }
+const HEX = { red: '#c0392b', amber: '#b07e00', green: '#2e8b57' }
+const TINT = { red: '#fdecea', amber: '#fff6dc', green: '#e8f5ee' }
 
 function Stepper({ step, t }) {
   return (
@@ -94,6 +142,152 @@ function Stepper({ step, t }) {
         </li>
       ))}
     </ol>
+  )
+}
+
+
+const SWIFT_RE = /^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/
+const ISSUING_COUNTRY = 'DE'
+function checkSwift(code) {
+  const c = code.trim().toUpperCase()
+  if (!SWIFT_RE.test(c)) return 'fmt'
+  if (c.slice(4, 6) !== ISSUING_COUNTRY) return 'country'
+  return 'ok'
+}
+
+function SwiftCheck({ t }) {
+  const [code, setCode] = useState('EXMPDEHH')
+  const res = checkSwift(code)
+  const ok = res === 'ok'
+  return (
+    <div className={`swift ${ok ? 'good' : 'bad'}`}>
+      <div className="swift-head">
+        <b>{t.swiftTitle}</b>
+        <span className="swift-badge">{ok ? '✓' : '⚠'}</span>
+      </div>
+      <label className="mini">{t.swiftLabel}</label>
+      <div className="swift-row">
+        <input value={code} onChange={(e) => setCode(e.target.value)} maxLength={14} spellCheck={false} />
+        {code === 'EXMPDEHH' ? (
+          <button onClick={() => setCode('EXMPBDX9')}>{t.swiftTry}</button>
+        ) : (
+          <button onClick={() => setCode('EXMPDEHH')}>{t.swiftReset}</button>
+        )}
+      </div>
+      <div className="swift-msg">{ok ? t.swiftOk : res === 'fmt' ? t.swiftBadFmt : t.swiftBadCountry}</div>
+      <div className="mini">{t.swiftNote}</div>
+    </div>
+  )
+}
+
+const SIGN_ROWS = ['Signed', 'Signature and seal']
+
+function PaperDoc({ doc, finding, lang }) {
+  const color = HEX[finding.severity]
+  const tint = TINT[finding.severity]
+  const fields = doc.rows.filter(([k]) => !SIGN_ROWS.includes(k))
+  const sign = doc.rows.find(([k]) => SIGN_ROWS.includes(k))
+  const hlRow = finding.row
+  const Tag = () => (
+    <span className="pin" style={{ background: color }}>{lang === 'bn' ? finding.title.bn : finding.title.en}</span>
+  )
+  return (
+    <div className="paper">
+      <div className="paper-top">
+        <div className="paper-issuer">{doc.issuer}</div>
+        <div className="paper-file">{doc.file} · p.1</div>
+      </div>
+      <div className="paper-title">{doc.en.toUpperCase()}</div>
+      <div className="paper-fields">
+        {fields.map(([k, v]) => {
+          const hl = k === hlRow
+          return (
+            <div key={k} className={`pf ${hl ? 'hl' : ''}`} style={hl ? { borderColor: color, background: tint } : undefined}>
+              <span className="pl">{k}</span>
+              <span className="pv">{v}</span>
+              {hl && <Tag />}
+            </div>
+          )
+        })}
+      </div>
+      <div className="paper-lines"><span /><span /><span /></div>
+      {sign && (
+        <div
+          className={`paper-sign ${sign[0] === hlRow ? 'hl' : ''}`}
+          style={sign[0] === hlRow ? { borderColor: color, background: tint } : undefined}
+        >
+          <span className="pl">{sign[0]}</span>
+          {sign[1] === 'Yes' ? <span className="scribble">K. Rahman</span> : <span className="empty-sign" />}
+          {sign[0] === hlRow && <Tag />}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function MessageBox({ f, t, lang }) {
+  const [copied, setCopied] = useState(false)
+  const text = f.msg[lang]
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch (e) {
+      const ta = document.createElement('textarea')
+      ta.value = text
+      document.body.appendChild(ta)
+      ta.select()
+      document.execCommand('copy')
+      ta.remove()
+    }
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1800)
+  }
+  return (
+    <div className="msgbox">
+      <div className="lbl">{t.msgTitle}</div>
+      <div className="mini"><b>{t.msgTo}:</b> {f.to[lang]}</div>
+      <div className="msgtext">{text}</div>
+      <div className="msgactions">
+        <button onClick={copy}>{copied ? t.copied : t.copy}</button>
+        <a className="wa" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer">{t.whatsapp}</a>
+      </div>
+      <div className="mini">{t.msgNote}</div>
+    </div>
+  )
+}
+
+function SaveCard({ t }) {
+  return (
+    <div className="savecard">
+      <div className="save-ico">৳</div>
+      <div>
+        <b>{t.saveTitle}</b>
+        <div>{t.saveBody(savings.taka, savings.days)}</div>
+        <div className="mini">{t.saveSrc}</div>
+      </div>
+    </div>
+  )
+}
+
+function PrintReport({ t, L }) {
+  return (
+    <div className="print-only">
+      <h2>{t.printTitle} — LC {lc.number}</h2>
+      <p>{lc.beneficiary} → {lc.applicant}</p>
+      <table className="ptable">
+        <thead><tr><th></th><th>Finding</th><th>Rule</th><th>Fix</th></tr></thead>
+        <tbody>
+          {findings.map((f) => (
+            <tr key={f.id}>
+              <td><span className="dot" style={{ background: SEV[f.severity] }} /></td>
+              <td><b>{L(f.title)}</b><br />{L(f.detail)}</td>
+              <td>{L(f.rule)}</td>
+              <td>{L(f.fix)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -125,7 +319,15 @@ export default function App() {
   const [docsLoaded, setDocsLoaded] = useState(false)
   const [checking, setChecking] = useState(false)
   const [selected, setSelected] = useState('amount')
+  const [paper, setPaper] = useState(true)
   const t = T[lang]
+  const detailRef = useRef(null)
+  const pick = (id) => {
+    setSelected(id)
+    if (window.innerWidth <= 820 && detailRef.current) {
+      detailRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
   const L = (o) => o[lang]
 
   const counts = ['red', 'amber', 'green'].map((s) => findings.filter((f) => f.severity === s).length)
@@ -176,6 +378,7 @@ export default function App() {
                 <div className="drop-icon">⇪</div>
                 <p>{t.drop}</p>
                 <button className="primary" onClick={() => setLcLoaded(true)}>{t.loadLc}</button>
+                <p className="mini drop-note">{t.dropNote}</p>
               </div>
             ) : (
               <>
@@ -185,7 +388,7 @@ export default function App() {
                     <h3>{t.keyTerms}</h3>
                     <table className="kv">
                       <tbody>
-                        <tr><td>{t.issuing}</td><td>{lc.issuingBank}<div className="mini ok">✓ {t.swiftOk}</div></td></tr>
+                        <tr><td>{t.issuing}</td><td>{lc.issuingBank}</td></tr>
                         <tr><td>{t.applicant}</td><td>{lc.applicant}</td></tr>
                         <tr><td>{t.beneficiary}</td><td>{lc.beneficiary}</td></tr>
                         {lc.fields.map((f) => (
@@ -199,6 +402,7 @@ export default function App() {
                     <ul className="checklist">
                       {lc.required.map((r) => <li key={r.id}>{L(r)}</li>)}
                     </ul>
+                    <SwiftCheck t={t} />
                   </div>
                 </div>
                 <div className="actions">
@@ -250,10 +454,11 @@ export default function App() {
                 <div className="cnt" style={{ borderColor: SEV.green }}><b style={{ color: SEV.green }}>{counts[2]}</b>{t.green}</div>
               </div>
             </div>
+            <SaveCard t={t} />
             <div className="report">
               <ul className="findings">
                 {findings.map((f) => (
-                  <li key={f.id} className={f.id === selected ? 'sel' : ''} onClick={() => setSelected(f.id)}>
+                  <li key={f.id} className={f.id === selected ? 'sel' : ''} onClick={() => pick(f.id)}>
                     <span className="dot" style={{ background: SEV[f.severity] }} />
                     <div>
                       <div className="ftitle">{L(f.title)}</div>
@@ -262,22 +467,32 @@ export default function App() {
                   </li>
                 ))}
               </ul>
-              <div className="detail">
+              <div className="detail" ref={detailRef}>
                 <div className="dtitle" style={{ color: SEV[sel.severity] }}>{L(sel.title)}</div>
                 <div className="lbl">{t.evidence}</div>
-                <DocPreview doc={selDoc} highlight={sel.row} lang={lang} />
+                {paper ? <PaperDoc doc={selDoc} finding={sel} lang={lang} /> : <DocPreview doc={selDoc} highlight={sel.row} lang={lang} />}
+                <div className="evtools">
+                  <span className="mini">{paper ? t.paperHint : ''}</span>
+                  <button className="link" onClick={() => setPaper(!paper)}>{paper ? t.showFields : t.showPaper}</button>
+                </div>
                 <div className="lbl">{t.rule}</div>
                 <p>{L(sel.rule)}</p>
                 <div className="lbl">{t.fix}</div>
                 <p>{L(sel.fix)}</p>
+                {sel.msg && <MessageBox key={sel.id + lang} f={sel} t={t} lang={lang} />}
               </div>
             </div>
             <div className="actions">
               <button onClick={() => setStep(1)}>← {t.back}</button>
-              <button className="primary" onClick={() => setStep(3)}>{t.applyFix} →</button>
+              <div className="actions-r">
+                <button onClick={() => window.print()}>🖨 {t.print}</button>
+                <button className="primary" onClick={() => setStep(3)}>{t.applyFix} →</button>
+              </div>
             </div>
           </section>
         )}
+
+        {step === 2 && <PrintReport t={t} L={L} />}
 
         {step === 3 && (
           <section className="card">
@@ -285,6 +500,7 @@ export default function App() {
               <div className="big-ok">✓</div>
               <h2>{t.s4title}</h2>
               <p className="sub">{t.s4sub}</p>
+              <div className="ready-save">{t.readySave(savings.taka, savings.days)}</div>
             </div>
             <ul className="resolved">
               {findings.map((f) => (
@@ -297,7 +513,10 @@ export default function App() {
             <p className="note">{t.note}</p>
             <div className="actions">
               <button onClick={() => setStep(2)}>← {t.back}</button>
-              <button className="primary" onClick={restart}>{t.restart}</button>
+              <div className="actions-r">
+                <button onClick={() => window.print()}>🖨 {t.print}</button>
+                <button className="primary" onClick={restart}>{t.restart}</button>
+              </div>
             </div>
           </section>
         )}
