@@ -7,8 +7,8 @@ export const savings = { taka: '22,000', days: 18 }
 export const lc = {
   number: '0123/26',
   issuingBank: 'Example Bank AG, Hamburg (SWIFT: EXMPDEHH)',
-  applicant: 'Nordic Apparel GmbH, Hamburg',
-  beneficiary: 'Karnaphuli Textiles Ltd, Chattogram',
+  applicant: 'Nordic Leather GmbH, Hamburg',
+  beneficiary: 'Karnaphuli Leather Ltd, Chattogram',
   fields: [
     { code: '32B', en: 'LC amount', bn: 'এলসি-র অঙ্ক', value: 'USD 100,000.00' },
     { code: '39A', en: 'Amount tolerance', bn: 'অঙ্কের সহনসীমা', value: '5/5 (±5%)' },
@@ -16,7 +16,7 @@ export const lc = {
     { code: '31D', en: 'Expiry date and place', bn: 'মেয়াদ শেষের তারিখ ও স্থান', value: '05 Apr 2026, Bangladesh' },
     { code: '44E', en: 'Port of loading', bn: 'লোডিং বন্দর', value: 'Chattogram, Bangladesh' },
     { code: '44F', en: 'Port of discharge', bn: 'খালাসের বন্দর', value: 'Hamburg, Germany' },
-    { code: '45A', en: 'Goods', bn: 'পণ্যের বর্ণনা', value: "Men's cotton shirts, 9,580 pcs" },
+    { code: '45A', en: 'Goods', bn: 'পণ্যের বর্ণনা', value: "Ladies' leather handbags, 1,916 pcs" },
   ],
   required: [
     { id: 'invoice', en: 'Commercial invoice, signed, 3 copies', bn: 'কমার্শিয়াল ইনভয়েস, স্বাক্ষরিত, ৩ কপি' },
@@ -29,18 +29,18 @@ export const lc = {
 
 export const documents = [
   {
-    id: 'invoice', issuer: 'Karnaphuli Textiles Ltd · Chattogram, Bangladesh', en: 'Commercial invoice', bn: 'কমার্শিয়াল ইনভয়েস', file: 'INV-2026-0311.pdf',
+    id: 'invoice', issuer: 'Karnaphuli Leather Ltd · Chattogram, Bangladesh', en: 'Commercial invoice', bn: 'কমার্শিয়াল ইনভয়েস', file: 'INV-2026-0311.pdf',
     rows: [
       ['Invoice no.', 'INV-2026-0311'],
       ['LC no.', '0123/26'],
-      ['Goods', "Men's cotton shirts"],
-      ['Quantity', '9,580 pcs'],
+      ['Goods', "Ladies' leather handbags"],
+      ['Quantity', '1,916 pcs'],
       ['Amount', 'USD 95,800.00'],
       ['Signed', 'Yes'],
     ],
   },
   {
-    id: 'boe', issuer: 'Karnaphuli Textiles Ltd · Chattogram, Bangladesh', en: 'Bill of exchange', bn: 'বিল অব এক্সচেঞ্জ', file: 'BOE-0311.pdf',
+    id: 'boe', issuer: 'Karnaphuli Leather Ltd · Chattogram, Bangladesh', en: 'Bill of exchange', bn: 'বিল অব এক্সচেঞ্জ', file: 'BOE-0311.pdf',
     rows: [
       ['Drawn under', 'LC 0123/26'],
       ['Drawee', 'Example Bank AG, Hamburg'],
@@ -50,13 +50,13 @@ export const documents = [
     ],
   },
   {
-    id: 'pl', issuer: 'Karnaphuli Textiles Ltd · Chattogram, Bangladesh', en: 'Packing list', bn: 'প্যাকিং লিস্ট', file: 'PL-0311.pdf',
+    id: 'pl', issuer: 'Karnaphuli Leather Ltd · Chattogram, Bangladesh', en: 'Packing list', bn: 'প্যাকিং লিস্ট', file: 'PL-0311.pdf',
     rows: [
       ['LC no.', '0123/26'],
-      ['Goods', 'Mens Cotton Shirts'],
+      ['Goods', 'Ladies Leather Handbags'],
       ['Cartons', '479'],
-      ['Quantity', '9,580 pcs'],
-      ['Gross weight', '12,500 kg'],
+      ['Quantity', '1,916 pcs'],
+      ['Gross weight', '2,350 kg'],
     ],
   },
   {
@@ -66,7 +66,7 @@ export const documents = [
       ['Port of loading', 'Chattogram, Bangladesh'],
       ['Port of discharge', 'Hamburg, Germany'],
       ['Shipped on board', '18 Mar 2026'],
-      ['Gross weight', '12,600 kg'],
+      ['Gross weight', '2,450 kg'],
       ['Clean', 'Yes'],
     ],
   },
@@ -75,7 +75,7 @@ export const documents = [
     rows: [
       ['Issued by', 'Chattogram Chamber of Commerce'],
       ['Country of origin', 'Bangladesh'],
-      ['Goods', "Men's cotton shirts"],
+      ['Goods', "Ladies' leather handbags"],
       ['Signature and seal', 'Missing'],
     ],
   },
@@ -106,10 +106,10 @@ export const findings = [
     resolved: { en: 'Bill of exchange reissued for USD 95,800.00', bn: 'বিল অব এক্সচেঞ্জ USD 95,800.00-তে সংশোধিত' },
   },
   {
-    id: 'late', to: { en: "The buyer (Nordic Apparel GmbH)", bn: "বায়ার (Nordic Apparel GmbH)" },
+    id: 'late', to: { en: "The buyer (Nordic Leather GmbH)", bn: "বায়ার (Nordic Leather GmbH)" },
     msg: {
-      en: "Dear Nordic Apparel team, regarding LC 0123/26: the goods were shipped on board on 18 Mar 2026, after the latest shipment date of 15 Mar 2026 (field 44C). Could you please ask Example Bank AG to amend the LC and extend the latest shipment date to 20 Mar 2026? Thank you.",
-      bn: "প্রিয় Nordic Apparel টিম, এলসি 0123/26 প্রসঙ্গে: পণ্য জাহাজে উঠেছে ১৮ মার্চ ২০২৬, যা সর্বশেষ শিপমেন্টের তারিখ ১৫ মার্চ ২০২৬-এর পরে (ফিল্ড 44C)। অনুগ্রহ করে Example Bank AG-কে এলসি সংশোধন করে সর্বশেষ শিপমেন্টের তারিখ ২০ মার্চ ২০২৬ পর্যন্ত বাড়াতে বলবেন? ধন্যবাদ।",
+      en: "Dear Nordic Leather team, regarding LC 0123/26: the goods were shipped on board on 18 Mar 2026, after the latest shipment date of 15 Mar 2026 (field 44C). Could you please ask Example Bank AG to amend the LC and extend the latest shipment date to 20 Mar 2026? Thank you.",
+      bn: "প্রিয় Nordic Leather টিম, এলসি 0123/26 প্রসঙ্গে: পণ্য জাহাজে উঠেছে ১৮ মার্চ ২০২৬, যা সর্বশেষ শিপমেন্টের তারিখ ১৫ মার্চ ২০২৬-এর পরে (ফিল্ড 44C)। অনুগ্রহ করে Example Bank AG-কে এলসি সংশোধন করে সর্বশেষ শিপমেন্টের তারিখ ২০ মার্চ ২০২৬ পর্যন্ত বাড়াতে বলবেন? ধন্যবাদ।",
     },
     severity: 'red', doc: 'bl', row: 'Shipped on board',
     title: { en: 'Late shipment', bn: 'দেরিতে শিপমেন্ট' },
@@ -130,14 +130,14 @@ export const findings = [
   {
     id: 'weight', to: { en: "Your freight forwarder", bn: "আপনার ফ্রেইট ফরোয়ার্ডার" },
     msg: {
-      en: "Hello, for B/L CTGHAM7781 under LC 0123/26: the B/L shows a gross weight of 12,600 kg, but our packing list shows 12,500 kg. Please confirm the actual gross weight today so we can correct the documents before presenting them to the bank. Thank you.",
-      bn: "শুভেচ্ছা, এলসি 0123/26-এর B/L CTGHAM7781-এ গ্রস ওজন ১২,৬০০ কেজি, কিন্তু আমাদের প্যাকিং লিস্টে ১২,৫০০ কেজি। ব্যাংকে জমা দেওয়ার আগে কাগজ ঠিক করতে আজই আসল গ্রস ওজন নিশ্চিত করবেন? ধন্যবাদ।",
+      en: "Hello, for B/L CTGHAM7781 under LC 0123/26: the B/L shows a gross weight of 2,450 kg, but our packing list shows 2,350 kg. Please confirm the actual gross weight today so we can correct the documents before presenting them to the bank. Thank you.",
+      bn: "শুভেচ্ছা, এলসি 0123/26-এর B/L CTGHAM7781-এ গ্রস ওজন ২,৪৫০ কেজি, কিন্তু আমাদের প্যাকিং লিস্টে ২,৩৫০ কেজি। ব্যাংকে জমা দেওয়ার আগে কাগজ ঠিক করতে আজই আসল গ্রস ওজন নিশ্চিত করবেন? ধন্যবাদ।",
     },
     severity: 'red', doc: 'pl', row: 'Gross weight',
     title: { en: 'Weight conflict', bn: 'ওজনের অমিল' },
     detail: {
-      en: 'Packing list 12,500 kg vs Bill of Lading 12,600 kg',
-      bn: 'প্যাকিং লিস্টে ১২,৫০০ কেজি, কিন্তু বিল অব লেডিংয়ে ১২,৬০০ কেজি',
+      en: 'Packing list 2,350 kg vs Bill of Lading 2,450 kg',
+      bn: 'প্যাকিং লিস্টে ২,৩৫০ কেজি, কিন্তু বিল অব লেডিংয়ে ২,৪৫০ কেজি',
     },
     rule: {
       en: 'Data in one document must not conflict with another (UCP 600 Art. 14(d)).',
@@ -147,7 +147,7 @@ export const findings = [
       en: 'Confirm the actual gross weight with your freight forwarder, then correct the packing list or the B/L.',
       bn: 'ফ্রেইট ফরোয়ার্ডারের কাছ থেকে আসল গ্রস ওজন নিশ্চিত করে প্যাকিং লিস্ট বা বিল অব লেডিং ঠিক করুন।',
     },
-    resolved: { en: 'Packing list corrected to 12,600 kg', bn: 'প্যাকিং লিস্ট ১২,৬০০ কেজিতে সংশোধিত' },
+    resolved: { en: 'Packing list corrected to 2,450 kg', bn: 'প্যাকিং লিস্ট ২,৪৫০ কেজিতে সংশোধিত' },
   },
   {
     id: 'sign', to: { en: "Chattogram Chamber of Commerce", bn: "চট্টগ্রাম চেম্বার অব কমার্স" },
@@ -174,14 +174,14 @@ export const findings = [
   {
     id: 'desc', to: { en: "Your trade-documents reviewer", bn: "আপনার ডকুমেন্ট যাচাইকারী" },
     msg: {
-      en: "Please review LC 0123/26: the packing list says \"Mens Cotton Shirts\" and the LC says \"Men's cotton shirts\". Nirbhul rates this as likely acceptable under UCP 600 Art. 14(e). Please confirm before we present.",
-      bn: "এলসি 0123/26 যাচাই করুন: প্যাকিং লিস্টে \"Mens Cotton Shirts\", আর এলসি-তে \"Men's cotton shirts\"। নির্ভুলের মতে UCP 600 Art. 14(e) অনুযায়ী এটা সম্ভবত গ্রহণযোগ্য। জমা দেওয়ার আগে নিশ্চিত করুন।",
+      en: "Please review LC 0123/26: the packing list says \"Ladies Leather Handbags\" and the LC says \"Ladies' leather handbags\". Nirbhul rates this as likely acceptable under UCP 600 Art. 14(e). Please confirm before we present.",
+      bn: "এলসি 0123/26 যাচাই করুন: প্যাকিং লিস্টে \"Ladies Leather Handbags\", আর এলসি-তে \"Ladies' leather handbags\"। নির্ভুলের মতে UCP 600 Art. 14(e) অনুযায়ী এটা সম্ভবত গ্রহণযোগ্য। জমা দেওয়ার আগে নিশ্চিত করুন।",
     },
     severity: 'amber', doc: 'pl', row: 'Goods',
     title: { en: 'Please review', bn: 'যাচাই করুন' },
     detail: {
-      en: `Packing list says "Mens Cotton Shirts"; the LC says "Men's cotton shirts"`,
-      bn: `প্যাকিং লিস্টে "Mens Cotton Shirts", কিন্তু এলসি-তে "Men's cotton shirts"`,
+      en: `Packing list says "Ladies Leather Handbags"; the LC says "Ladies' leather handbags"`,
+      bn: `প্যাকিং লিস্টে "Ladies Leather Handbags", কিন্তু এলসি-তে "Ladies' leather handbags"`,
     },
     rule: {
       en: 'Documents other than the invoice may describe goods in general terms that do not conflict with the LC (UCP 600 Art. 14(e)). Likely acceptable.',
