@@ -1,4 +1,4 @@
-Nirbhul (নির্ভুল)
+#Nirbhul (নির্ভুল)
 
 AI that checks export LC documents before the bank does — so Bangladeshi exporters can get paid the first time.
 
