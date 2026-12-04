@@ -68,11 +68,12 @@ Build for production with `npm run build` (output in `dist/`).
 ## Tech used in this prototype
 
 - React 18 and Vite 5
-- Google Fonts: DM Sans and Noto Sans Bengali
+- Self-hosted Space Grotesk for the interface, IBM Plex Mono for figures, and Noto Sans Bengali for Bangla. The fonts' SIL Open Font Licenses ship in [public/font-licenses](public/font-licenses).
 
 ## AI and third-party tool disclosure (Rule 7.2)
 
 - The prototype UI code and sample data were drafted with the help of an AI assistant (Claude, by Anthropic) and reviewed and edited by the team.
+- The typography and display-only number animations were prepared with OpenAI Codex.
 - The pitch deck research and drafting were also assisted by Claude.
 - Open-source libraries used: React, Vite (MIT licence).
 
