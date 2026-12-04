@@ -70,7 +70,7 @@ const T = {
     s4sub: 'All checks passed after corrections.',
     restart: 'Start a new check',
     note: 'Nirbhul aims to reduce refusals. Your bank makes the final decision.',
-    footer: 'Aethermind 2026 · Team Bracu Phoenix · Prototype for Round 1 — no real documents are processed',
+    footer: 'Aethermind 2026 · Team Bracu Phoenix · Prototype for Round 1 — no real documents are processed · Logo made with AI (Claude)',
   },
   bn: {
     tagline: 'ব্যাংকের আগেই রপ্তানি এলসি-র কাগজ যাচাই করে যে AI',
@@ -139,7 +139,7 @@ const T = {
     s4sub: 'সংশোধনের পর সব যাচাই পাস করেছে।',
     restart: 'নতুন যাচাই শুরু করুন',
     note: 'নির্ভুল ফেরত আসার ঝুঁকি কমাতে সাহায্য করে। চূড়ান্ত সিদ্ধান্ত আপনার ব্যাংকের।',
-    footer: 'Aethermind 2026 · Team Bracu Phoenix · রাউন্ড ১-এর প্রোটোটাইপ — কোনো আসল কাগজ প্রসেস হয় না',
+    footer: 'Aethermind 2026 · Team Bracu Phoenix · রাউন্ড ১-এর প্রোটোটাইপ — কোনো আসল কাগজ প্রসেস হয় না · লোগো AI দিয়ে তৈরি (Claude)',
   },
 }
 
@@ -411,6 +411,7 @@ export default function App() {
       <header>
         <div className="brand">
           <svg className="mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+            <title>Logo made with AI (Claude)</title>
             <defs><linearGradient id="nbg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#13837A" /><stop offset="1" stopColor="#2FB5A6" /></linearGradient></defs>
             <rect width="64" height="64" rx="16" fill="#fff" />
             <path d="M16 48V16L38 44" fill="none" stroke="#0B2545" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
