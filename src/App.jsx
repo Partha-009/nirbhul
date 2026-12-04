@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react'
 import { lc, documents, findings, savings, vetting } from './data.js'
+import { Code, Timeline, Calculator, ForwarderDash, ViewSwitch, Listen } from './extras.jsx'
 
 const T = {
   en: {
@@ -324,7 +325,7 @@ function LcVetting({ t, lang }) {
           <li key={v.field}>
             <span className="dot" style={{ background: SEV[v.severity] }} />
             <div>
-              <div className="ftitle"><span className="code">{v.field}</span>{L(v.title)}</div>
+              <div className="ftitle"><Code code={v.field} lang={lang} />{L(v.title)}</div>
               <div className="fdetail">{L(v.detail)}</div>
               {v.ask && <div className="vet-ask"><b>{t.vetAsk}:</b> {L(v.ask)}</div>}
               {v.link && <div className="vet-link">↳ {L(v.link)}</div>}
@@ -368,6 +369,14 @@ export default function App() {
   const [checking, setChecking] = useState(false)
   const [selected, setSelected] = useState('amount')
   const [paper, setPaper] = useState(true)
+  const [view, setView] = useState('exporter')
+  const openSample = () => {
+    setView('exporter')
+    setLcLoaded(true)
+    setDocsLoaded(true)
+    setSelected('amount')
+    setStep(2)
+  }
   const t = T[lang]
   const detailRef = useRef(null)
   const pick = (id) => {
@@ -413,6 +422,7 @@ export default function App() {
         </div>
         <div className="right">
           <span className="proto">{t.proto}</span>
+          <ViewSwitch lang={lang} view={view} setView={setView} />
           <div className="lang" role="group" aria-label="Language">
             <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>EN</button>
             <button className={lang === 'bn' ? 'on' : ''} onClick={() => setLang('bn')}>বাংলা</button>
@@ -420,9 +430,11 @@ export default function App() {
         </div>
       </header>
 
-      <Stepper step={step} t={t} />
+      {view === 'exporter' && <Stepper step={step} t={t} />}
 
       <main>
+        {view === 'forwarder' && <ForwarderDash lang={lang} onOpen={openSample} />}
+        {view === 'exporter' && <>
         {step === 0 && (
           <section className="card">
             <h2>{t.s1title}</h2>
@@ -446,7 +458,7 @@ export default function App() {
                         <tr><td>{t.applicant}</td><td>{lc.applicant}</td></tr>
                         <tr><td>{t.beneficiary}</td><td>{lc.beneficiary}</td></tr>
                         {lc.fields.map((f) => (
-                          <tr key={f.code}><td><span className="code">{f.code}</span>{L(f)}</td><td>{f.value}</td></tr>
+                          <tr key={f.code}><td><Code code={f.code} lang={lang} />{L(f)}</td><td>{f.value}</td></tr>
                         ))}
                       </tbody>
                     </table>
@@ -523,7 +535,7 @@ export default function App() {
                 ))}
               </ul>
               <div className="detail" ref={detailRef}>
-                <div className="dtitle" style={{ color: SEV[sel.severity] }}>{L(sel.title)}</div>
+                <div className="dtitle-row"><div className="dtitle" style={{ color: SEV[sel.severity] }}>{L(sel.title)}</div><Listen key={sel.id + lang} lang={lang} text={`${L(sel.title)}. ${L(sel.detail)}. ${L(sel.fix)}`} /></div>
                 <div className="lbl">{t.evidence}</div>
                 {paper ? <PaperDoc doc={selDoc} finding={sel} lang={lang} /> : <DocPreview doc={selDoc} highlight={sel.row} lang={lang} />}
                 <div className="evtools">
@@ -557,6 +569,7 @@ export default function App() {
               <p className="sub">{t.s4sub}</p>
               <div className="ready-save">{t.readySave(savings.taka, savings.days)}</div>
             </div>
+            <Timeline lang={lang} />
             <ul className="resolved">
               {findings.map((f) => (
                 <li key={f.id}>
@@ -565,6 +578,7 @@ export default function App() {
                 </li>
               ))}
             </ul>
+            <Calculator lang={lang} />
             <p className="note">{t.note}</p>
             <div className="actions">
               <button onClick={() => setStep(2)}>← {t.back}</button>
@@ -575,6 +589,7 @@ export default function App() {
             </div>
           </section>
         )}
+        </>}
       </main>
 
       <footer>{t.footer}</footer>
